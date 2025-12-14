@@ -1,0 +1,36 @@
+openapi: 3.0.0
+info:
+  title: ExchangeRate API
+  version: 1.0.0
+servers:
+  - url:  https://v6.exchangerate-api.com/v6/0a81c28a2acfa6813c3e86ba
+paths:
+  /latest/{base}:
+    get:
+      summary: Get latest rates for base currency
+      parameters:
+        - name: base
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: "Latest currency conversion rates"  
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Response'
+components:
+  schemas:
+    Response:
+      type: object
+      properties:
+        result:
+          type: string
+        base_code:
+          type: string
+        conversion_rates:
+          type: object
+          additionalProperties:
+            type: number
